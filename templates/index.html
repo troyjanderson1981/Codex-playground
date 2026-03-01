@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spending Analyzer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Spending Analyzer</h1>
+    <div class="card controls">
+      <label for="folderPath">Local folder path (CSV files)</label>
+      <div class="row">
+        <input id="folderPath" placeholder="/home/me/Downloads/statements" />
+        <button id="ingestBtn">Ingest</button>
+        <button id="deleteDataBtn" class="danger">Delete all data</button>
+      </div>
+      <label class="check-row"><input type="checkbox" id="dryRun" /> Dry run (detect importers, no DB writes)</label>
+      <p id="status"></p>
+      <div id="fileResults"></div>
+    </div>
+
+    <section class="insights-grid">
+      <div class="card"><h2>Recurring Charges</h2><ul id="recurringList"></ul></div>
+      <div class="card"><h2>Spend Spikes</h2><ul id="spikesList"></ul></div>
+      <div class="card"><h2>Top Merchants (90d)</h2><ul id="topMerchantsList"></ul></div>
+      <div class="card"><h2>Cashflow</h2><ul id="cashflowList"></ul></div>
+    </section>
+
+    <div class="card">
+      <h2>Monthly Spend</h2>
+      <canvas id="monthlyChart" width="900" height="280"></canvas>
+    </div>
+
+    <div class="card">
+      <h2>Category Breakdown</h2>
+      <canvas id="categoryChart" width="900" height="320"></canvas>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
