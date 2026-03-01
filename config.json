@@ -1,0 +1,7 @@
+{
+  "db_path": "data/spending_analyzer.db",
+  "ingestion_allowlist": [
+    "/tmp",
+    "."
+  ]
+}
